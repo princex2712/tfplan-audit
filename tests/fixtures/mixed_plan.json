@@ -1,0 +1,136 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.primary",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "change": {"actions": ["delete"], "before": {"storage_encrypted": true}, "after": null}
+    },
+    {
+      "address": "module.app.aws_instance.web",
+      "mode": "managed",
+      "type": "aws_instance",
+      "change": {"actions": ["delete", "create"], "before": {"ami": "old"}, "after": {"ami": "new"}}
+    },
+    {
+      "address": "aws_s3_bucket.public_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "change": {"actions": ["update"], "before": {"acl": "private"}, "after": {"acl": "public-read"}}
+    },
+    {
+      "address": "aws_iam_policy.admin",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"*\",\"Resource\":\"*\"}]}"
+        }
+      }
+    },
+    {
+      "address": "aws_ebs_volume.data",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "change": {"actions": ["update"], "before": {"encrypted": true}, "after": {"encrypted": false}}
+    },
+    {
+      "address": "aws_security_group.web",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "change": {
+        "actions": ["update"],
+        "before": {},
+        "after": {"ingress": [{"protocol": "tcp", "from_port": 443, "to_port": 443, "cidr_blocks": ["0.0.0.0/0"]}]}
+      }
+    },
+    {
+      "address": "aws_security_group.ssh",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"ingress": [{"protocol": "tcp", "from_port": 22, "to_port": 22, "ipv6_cidr_blocks": ["::/0"]}]}
+      }
+    },
+    {
+      "address": "aws_s3_bucket.private",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "change": {"actions": ["update"], "before": {"acl": "private"}, "after": {"acl": "private"}}
+    },
+    {
+      "address": "aws_security_group.internal",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "change": {
+        "actions": ["update"],
+        "before": {},
+        "after": {"ingress": [{"protocol": "tcp", "from_port": 5432, "to_port": 5432, "cidr_blocks": ["10.0.0.0/8"]}]}
+      }
+    },
+    {
+      "address": "aws_ebs_volume.safe",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "change": {"actions": ["no-op"], "before": {"encrypted": true}, "after": {"encrypted": true}}
+    },
+    {
+      "address": "aws_iam_policy.least_privilege",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::approved/*\"}]}"
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket_policy.public_read",
+      "mode": "managed",
+      "type": "aws_s3_bucket_policy",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::public-read/*\"}]}"
+        }
+      }
+    },
+    {
+      "address": "google_storage_bucket_iam_member.public",
+      "mode": "managed",
+      "type": "google_storage_bucket_iam_member",
+      "change": {"actions": ["create"], "before": null, "after": {"member": "allUsers", "role": "roles/storage.objectViewer"}}
+    },
+    {
+      "address": "azurerm_storage_container.assets",
+      "mode": "managed",
+      "type": "azurerm_storage_container",
+      "change": {"actions": ["create"], "before": null, "after": {"container_access_type": "blob"}}
+    },
+    {
+      "address": "aws_security_group.egress_only",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"egress": [{"protocol": "-1", "from_port": 0, "to_port": 0, "cidr_blocks": ["0.0.0.0/0"]}]}
+      }
+    },
+    {
+      "address": "data.aws_s3_bucket.existing",
+      "mode": "data",
+      "type": "aws_s3_bucket",
+      "change": {"actions": ["delete"], "before": {}, "after": null}
+    }
+  ]
+}

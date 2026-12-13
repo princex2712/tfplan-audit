@@ -1,0 +1,67 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.private",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "change": {"actions": ["update"], "before": {"acl": "private"}, "after": {"acl": "private"}}
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.private",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "change": {
+        "actions": ["update"],
+        "before": {},
+        "after": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        }
+      }
+    },
+    {
+      "address": "aws_ebs_volume.encrypted",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "change": {"actions": ["update"], "before": {"encrypted": true}, "after": {"encrypted": true}}
+    },
+    {
+      "address": "aws_security_group.private",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "change": {
+        "actions": ["update"],
+        "before": {},
+        "after": {"ingress": [{"protocol": "tcp", "from_port": 443, "to_port": 443, "cidr_blocks": ["10.0.0.0/8"]}]}
+      }
+    },
+    {
+      "address": "aws_iam_policy.scoped",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\"],\"Resource\":\"arn:aws:s3:::approved/config.json\"}]}"
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket_policy.private",
+      "mode": "managed",
+      "type": "aws_s3_bucket_policy",
+      "change": {
+        "actions": ["update"],
+        "before": {},
+        "after": {
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::111122223333:root\"},\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::approved/*\"}]}"
+        }
+      }
+    }
+  ]
+}

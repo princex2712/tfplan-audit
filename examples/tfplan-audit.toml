@@ -1,0 +1,15 @@
+[policy]
+fail_on = "high"
+
+[severity]
+TFPLAN002 = "medium"
+
+[[allow]]
+address = "module.sandbox.*"
+rule_id = "TFPLAN004"
+reason = "Sandbox storage is intentionally public for a disposable demo"
+
+[[deny]]
+address = "module.production.*"
+rule_id = "TFPLAN003"
+reason = "Production stateful replacement requires an approved change record"

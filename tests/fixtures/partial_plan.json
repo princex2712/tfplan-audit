@@ -1,0 +1,21 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "resource_changes": [
+    "not-an-object",
+    {"mode": "managed", "type": "aws_instance.no_address", "change": {"actions": ["create"]}},
+    {"address": "aws_instance.no_change", "mode": "managed", "type": "aws_instance"},
+    {"address": "aws_instance.bad_actions", "mode": "managed", "type": "aws_instance", "change": {"actions": "create"}},
+    {
+      "address": "aws_instance.missing_type",
+      "mode": "managed",
+      "change": {"actions": ["create"], "before": null, "after": {"name": "partial"}}
+    },
+    {
+      "address": "aws_s3_bucket.partial_public",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "change": {"actions": ["create"], "before": null, "after": {"acl": "public-read"}}
+    }
+  ]
+}

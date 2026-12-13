@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+
+# Build outputs
+build/
+dist/
+*.whl
+
+# Terraform plans can contain sensitive values
+*.tfplan
+tfplan
+/plan.json
+
+# Local audit artifacts and configuration
+*.sarif
+tfplan-audit-report.json
+.env
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
