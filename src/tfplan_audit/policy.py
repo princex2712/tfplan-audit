@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import tomllib
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 from types import MappingProxyType
@@ -46,7 +46,9 @@ class PolicyConfig:
     """Effective policy used to filter findings and decide the exit code."""
 
     fail_on: Severity = Severity.HIGH
-    severity_overrides: Mapping[str, Severity] = MappingProxyType({})
+    severity_overrides: Mapping[str, Severity] = field(
+        default_factory=lambda: MappingProxyType({})
+    )
     allow: tuple[PolicySelector, ...] = ()
     deny: tuple[PolicySelector, ...] = ()
     source: str | None = None
